@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flórae — Where Chemistry Meets Aroma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1B4332;--green-mid:#2D6A4F;--green-light:#74C69D;
+  --blue:#1A3A5C;--blue-mid:#2563A8;--blue-light:#90C2E7;
+  --pink:#8B1A4A;--pink-mid:#C2185B;--pink-light:#F48FB1;
+  --cream:#FAF7F2;--warm:#FDF6EC;--dark:#0F1A13;
+  --text:#1C2B1F;--muted:#5A6B5E;--border:rgba(27,67,50,0.12);--gold:#C9A84C;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 4rem;background:rgba(250,247,242,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--green);text-decoration:none;letter-spacing:0.02em}
+.logo span{font-style:italic;color:var(--gold)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--green)}
+.nav-btn{background:var(--green);color:#fff;padding:0.6rem 1.5rem;border-radius:100px;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;transition:all 0.2s}
+.nav-btn:hover{background:var(--green-mid);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding-top:80px;background:var(--warm);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-150px;right:-150px;width:500px;height:500px;background:radial-gradient(circle,rgba(116,198,157,0.15) 0%,transparent 70%);pointer-events:none}
+.hero-left{padding:5rem 3rem 5rem 5rem;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(27,67,50,0.08);border:1px solid rgba(27,67,50,0.2);border-radius:100px;padding:0.35rem 1rem;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--green-mid);font-weight:600;margin-bottom:1.8rem;opacity:0;animation:fadeUp 0.8s 0.1s forwards}
+.dot{width:7px;height:7px;background:var(--green-light);border-radius:50%;animation:pulse 1.8s infinite}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.8rem);font-weight:700;line-height:1.08;margin-bottom:1.2rem;opacity:0;animation:fadeUp 0.8s 0.25s forwards}
+.hero-h1 .acc{color:var(--green);font-style:italic}
+.hero-p{font-size:1rem;font-weight:300;color:var(--muted);line-height:1.75;max-width:420px;margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.8s 0.4s forwards}
+.hero-p strong{color:var(--text);font-weight:600}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp 0.8s 0.55s forwards}
+.btn-g{background:var(--green);color:#fff;padding:0.9rem 2.2rem;border-radius:100px;font-size:0.85rem;font-weight:600;letter-spacing:0.06em;text-decoration:none;transition:all 0.25s;display:inline-block}
+.btn-g:hover{background:var(--green-mid);transform:translateY(-2px);box-shadow:0 8px 24px rgba(27,67,50,0.25)}
+.btn-o{border:2px solid var(--green);color:var(--green);padding:0.9rem 2.2rem;border-radius:100px;font-size:0.85rem;font-weight:600;letter-spacing:0.06em;text-decoration:none;transition:all 0.25s;display:inline-block;background:transparent}
+.btn-o:hover{background:var(--green);color:#fff;transform:translateY(-2px)}
+
+.hero-right{position:relative;height:100%;min-height:600px;display:flex;align-items:center;justify-content:center;padding:3rem 3rem 3rem 1rem}
+.bottles{display:flex;align-items:flex-end;gap:1.5rem;position:relative;z-index:1}
+.bottle{display:flex;flex-direction:column;align-items:center;gap:0.8rem;animation:floatUp 3s ease-in-out infinite;cursor:default}
+.bottle:nth-child(2){animation-delay:-1s;margin-bottom:1.5rem}
+.bottle:nth-child(3){animation-delay:-2s}
+.b-body{width:80px;height:200px;border-radius:10px 10px 8px 8px;position:relative;display:flex;align-items:center;justify-content:center;transition:transform 0.3s}
+.bottle:hover .b-body{transform:scale(1.05) translateY(-6px)}
+.b-body.em{background:linear-gradient(160deg,#2D6A4F,#1B4332,#0D2818)}
+.b-body.sa{background:linear-gradient(160deg,#2563A8,#1A3A5C,#0D1F36)}
+.b-body.ga{background:linear-gradient(160deg,#C2185B,#8B1A4A,#4A0D28)}
+.b-body::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:18px;background:rgba(255,255,255,0.15);border-radius:4px 4px 0 0}
+.b-body::after{content:'';position:absolute;top:3px;left:50%;transform:translateX(-50%);width:20px;height:8px;background:rgba(255,255,255,0.3);border-radius:2px}
+.b-label{position:absolute;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;letter-spacing:0.15em;color:rgba(255,255,255,0.9);writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg)}
+.b-tag{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;padding:0.25rem 0.8rem;border-radius:100px}
+.b-tag.em{background:rgba(27,67,50,0.1);color:var(--green-mid)}
+.b-tag.sa{background:rgba(37,99,168,0.1);color:var(--blue-mid)}
+.b-tag.ga{background:rgba(194,24,91,0.1);color:var(--pink-mid)}
+.h-badge{position:absolute;bottom:4rem;left:0;background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.1rem 1.4rem;box-shadow:0 8px 32px rgba(27,67,50,0.1);opacity:0;animation:fadeUp 0.9s 1s forwards}
+.hb-l{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.2rem}
+.hb-v{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--green)}
+
+/* MARQUEE */
+.mq{background:var(--green);padding:0.8rem 0;overflow:hidden;white-space:nowrap}
+.mq-t{display:inline-flex;gap:2rem;animation:marquee 22s linear infinite}
+.mi{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.6);flex-shrink:0}
+.ms{color:var(--gold);font-size:0.9rem}
+
+/* SCENTS */
+.scents{padding:6rem 5rem;background:var(--cream)}
+.s-eye{text-align:center;margin-bottom:4rem}
+.eyebrow{font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);font-weight:600;display:block;margin-bottom:0.8rem}
+.sh{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;line-height:1.2}
+.sh em{font-style:italic;color:var(--green)}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.sc{border-radius:20px;overflow:hidden;transition:transform 0.35s,box-shadow 0.35s;cursor:pointer}
+.sc:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.ct{min-height:260px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.ct.em{background:linear-gradient(145deg,#2D6A4F,#1B4332)}
+.ct.sa{background:linear-gradient(145deg,#2563A8,#1A3A5C)}
+.ct.ga{background:linear-gradient(145deg,#C2185B,#8B1A4A)}
+.cbv{width:70px;height:180px;border-radius:8px 8px 6px 6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);position:relative;display:flex;align-items:center;justify-content:center}
+.cbv::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:24px;height:14px;background:rgba(255,255,255,0.25);border-radius:3px 3px 0 0}
+.cbv::after{content:'';position:absolute;top:2px;left:50%;transform:translateX(-50%);width:16px;height:6px;background:rgba(255,255,255,0.4);border-radius:2px}
+.cbn{font-family:'Playfair Display',serif;font-size:1rem;letter-spacing:0.12em;writing-mode:vertical-rl;transform:rotate(180deg);color:rgba(255,255,255,0.9);font-weight:700}
+.cc{position:absolute;bottom:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.05)}
+.cb{background:#fff;padding:1.5rem}
+.cn{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:0.4rem}
+.cd{font-size:0.85rem;color:var(--muted);line-height:1.65;margin-bottom:1rem}
+.cp{font-weight:700;font-size:0.9rem;color:var(--green);margin-bottom:1rem}
+.cbtn{display:block;text-align:center;padding:0.65rem;border-radius:100px;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;transition:all 0.2s}
+.cbtn.em{background:var(--green);color:#fff}
+.cbtn.sa{background:var(--blue);color:#fff}
+.cbtn.ga{background:var(--pink);color:#fff}
+.cbtn:hover{opacity:0.85;transform:scale(0.98)}
+
+/* WHY */
+.why{background:var(--green);padding:6rem 5rem;color:#fff}
+.wg{display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:center}
+.wl .eyebrow{color:var(--gold)}
+.wl .sh{color:#fff}
+.wl .sh em{color:var(--green-light)}
+.wlead{font-size:1rem;line-height:1.8;color:rgba(255,255,255,0.7);margin-top:1.2rem;font-weight:300;max-width:420px}
+.wf{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.feat{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:1.5rem;transition:background 0.3s}
+.feat:hover{background:rgba(255,255,255,0.1)}
+.fi{font-size:1.8rem;margin-bottom:0.7rem;line-height:1}
+.ft{font-weight:700;font-size:0.95rem;margin-bottom:0.4rem;color:#fff}
+.fd{font-size:0.82rem;line-height:1.65;color:rgba(255,255,255,0.55)}
+
+/* HOW */
+.how{padding:6rem 5rem;background:var(--warm)}
+.how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:4rem;position:relative}
+.how-steps::before{content:'';position:absolute;top:32px;left:calc(12.5% + 10px);right:calc(12.5% + 10px);height:1px;background:var(--border);z-index:0}
+.hs{text-align:center;position:relative;z-index:1}
+.sn{width:64px;height:64px;border-radius:50%;border:2px solid var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--green);background:var(--warm);transition:all 0.3s}
+.hs:hover .sn{background:var(--green);color:#fff}
+.stit{font-weight:700;font-size:0.95rem;margin-bottom:0.5rem;color:var(--text)}
+.sdesc{font-size:0.82rem;color:var(--muted);line-height:1.65}
+
+/* REVIEWS */
+.reviews{padding:6rem 5rem;background:var(--cream)}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+.rc{background:#fff;border:1px solid var(--border);border-radius:20px;padding:2rem;transition:box-shadow 0.3s,transform 0.3s}
+.rc:hover{box-shadow:0 12px 40px rgba(27,67,50,0.08);transform:translateY(-4px)}
+.stars{display:flex;gap:3px;margin-bottom:1rem}
+.star{width:14px;height:14px;background:var(--gold);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.rtxt{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;line-height:1.65;color:var(--text);margin-bottom:1.5rem}
+.reviewer{display:flex;align-items:center;gap:0.8rem}
+.av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;color:#fff}
+.av.g{background:var(--green-mid)}.av.b{background:var(--blue-mid)}.av.p{background:var(--pink-mid)}
+.rn{font-weight:600;font-size:0.88rem;color:var(--text)}
+.rl{font-size:0.72rem;color:var(--muted)}
+
+/* BUY */
+.buy{padding:6rem 5rem;background:linear-gradient(135deg,var(--dark) 0%,#1B4332 100%);text-align:center;color:#fff;position:relative;overflow:hidden}
+.buy::before{content:'FLÓRAE';position:absolute;font-family:'Playfair Display',serif;font-size:20vw;font-weight:700;color:rgba(255,255,255,0.025);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;letter-spacing:0.1em}
+.buy .eyebrow{color:var(--gold)}
+.buy-h{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;line-height:1.15;margin-bottom:1rem;position:relative}
+.buy-h em{font-style:italic;color:var(--green-light)}
+.buy-s{font-size:1rem;color:rgba(255,255,255,0.6);max-width:460px;margin:0 auto 2.5rem;font-weight:300;line-height:1.7}
+.buy-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative}
+.btn-m{background:var(--gold);color:var(--dark);padding:1rem 2.5rem;border-radius:100px;font-weight:700;font-size:0.9rem;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;transition:all 0.25s;display:inline-block}
+.btn-m:hover{background:#e6c068;transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,0.4)}
+.btn-i{border:2px solid rgba(255,255,255,0.3);color:#fff;padding:1rem 2.5rem;border-radius:100px;font-weight:600;font-size:0.9rem;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;transition:all 0.25s;display:inline-block}
+.btn-i:hover{border-color:#fff;background:rgba(255,255,255,0.05);transform:translateY(-2px)}
+
+/* INSTA */
+.insta{padding:5rem;background:var(--cream);text-align:center}
+.ig-h{font-family:'Playfair Display',serif;font-style:italic;font-size:2rem;color:var(--green);margin-bottom:0.3rem;display:block;text-decoration:none}
+.ig-h:hover{color:var(--green-mid)}
+.ig-s{font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:2.5rem;display:block}
+.ig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:800px;margin:0 auto}
+.ig-cell{aspect-ratio:1;border-radius:8px;overflow:hidden;position:relative;cursor:pointer}
+.ig-in{width:100%;height:100%;transition:transform 0.4s;display:flex;align-items:center;justify-content:center}
+.ig-cell:hover .ig-in{transform:scale(1.06)}
+.ig-ov{position:absolute;inset:0;background:rgba(27,67,50,0.3);opacity:0;transition:opacity 0.3s;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.ig-cell:hover .ig-ov{opacity:1}
+.ig-plus{color:#fff;font-size:1.5rem;font-weight:300}
+.ig-t{font-family:'Playfair Display',serif;color:rgba(255,255,255,0.75);font-size:0.78rem;text-align:center;padding:0.5rem;letter-spacing:0.06em;font-style:italic}
+
+/* FOOTER */
+footer{background:var(--dark);color:rgba(255,255,255,0.5);padding:4rem 5rem 2rem}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.fl{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:0.6rem}
+.fl span{font-style:italic;color:var(--gold)}
+.ft2{font-size:0.82rem;line-height:1.7;max-width:220px;margin-bottom:1.5rem;color:rgba(255,255,255,0.45)}
+.fsoc{display:flex;gap:0.75rem}
+.soc{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:600;color:rgba(255,255,255,0.5);text-decoration:none;transition:all 0.2s}
+.soc:hover{border-color:var(--gold);color:var(--gold)}
+.fct{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:1.2rem}
+.fcl{list-style:none}
+.fcl li{margin-bottom:0.6rem}
+.fcl a{font-size:0.83rem;color:rgba(255,255,255,0.5);text-decoration:none;transition:color 0.2s}
+.fcl a:hover{color:var(--gold)}
+.fb{border-top:1px solid rgba(255,255,255,0.07);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:0.73rem}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.2rem}
+  .nav-links,.nav-btn{display:none}
+  .hero{grid-template-columns:1fr;padding-top:70px;min-height:auto}
+  .hero-left{padding:3rem 1.5rem 2rem}
+  .hero-right{min-height:320px;padding:2rem 1.5rem 1rem}
+  .bottles{gap:1rem}
+  .b-body{width:60px;height:150px}
+  .h-badge{display:none}
+  .scents{padding:4rem 1.5rem}
+  .sg{grid-template-columns:1fr}
+  .why{padding:4rem 1.5rem}
+  .wg{grid-template-columns:1fr;gap:2.5rem}
+  .how{padding:4rem 1.5rem}
+  .how-steps{grid-template-columns:1fr 1fr;gap:1.5rem}
+  .how-steps::before{display:none}
+  .reviews{padding:4rem 1.5rem}
+  .rg{grid-template-columns:1fr}
+  .buy{padding:4rem 1.5rem}
+  .insta{padding:4rem 1.5rem}
+  .ig-grid{grid-template-columns:repeat(2,1fr)}
+  footer{padding:3rem 1.5rem 1.5rem}
+  .fg{grid-template-columns:1fr 1fr}
+  .fb{flex-direction:column;gap:0.6rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Fl<span>ó</span>rae</a>
+  <ul class="nav-links">
+    <li><a href="#scents">Scents</a></li>
+    <li><a href="#why">Why Flórae</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#buy">Buy Now</a></li>
+  </ul>
+  <a href="https://www.meesho.com/RIOFINDS98298?_ms=3.0.1" target="_blank" class="nav-btn">Shop on Meesho</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag"><div class="dot"></div> New Launch — Garnet Edition</div>
+    <h1 class="hero-h1">Where <span class="acc">Chemistry</span><br>Meets Aroma.</h1>
+    <p class="hero-p">
+      <strong>Scents that spark conversation and invite closeness.</strong><br>
+      Premium liquid room fresheners for Indian homes — instant impact, long-lasting fragrance, beautifully bottled.
+    </p>
+    <div class="hero-btns">
+      <a href="https://www.meesho.com/RIOFINDS98298?_ms=3.0.1" target="_blank" class="btn-g">Shop on Meesho →</a>
+      <a href="https://www.instagram.com/floraehomes/" target="_blank" class="btn-o">@floraehomes</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="bottles">
+      <div class="bottle">
+        <div class="b-body em"><span class="b-label">FLÓRAE</span></div>
+        <span class="b-tag em">Emerald</span>
+      </div>
+      <div class="bottle">
+        <div class="b-body sa"><span class="b-label">FLÓRAE</span></div>
+        <span class="b-tag sa">Sapphire</span>
+      </div>
+      <div class="bottle">
+        <div class="b-body ga"><span class="b-label">FLÓRAE</span></div>
+        <span class="b-tag ga">Garnet</span>
+      </div>
+    </div>
+    <div class="h-badge">
+      <p class="hb-l">Liquid Formula</p>
+      <p class="hb-v">Long Lasting</p>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true">
+  <div class="mq-t">
+    <span class="mi">Room Freshener</span><span class="ms">✦</span>
+    <span class="mi">Emerald</span><span class="ms">✦</span>
+    <span class="mi">Sapphire</span><span class="ms">✦</span>
+    <span class="mi">Garnet — New Launch</span><span class="ms">✦</span>
+    <span class="mi">Where Chemistry Meets Aroma</span><span class="ms">✦</span>
+    <span class="mi">Instant Impact</span><span class="ms">✦</span>
+    <span class="mi">Long Lasting Fragrance</span><span class="ms">✦</span>
+    <span class="mi">Available on Meesho</span><span class="ms">✦</span>
+    <span class="mi">Room Freshener</span><span class="ms">✦</span>
+    <span class="mi">Emerald</span><span class="ms">✦</span>
+    <span class="mi">Sapphire</span><span class="ms">✦</span>
+    <span class="mi">Garnet — New Launch</span><span class="ms">✦</span>
+    <span class="mi">Where Chemistry Meets Aroma</span><span class="ms">✦</span>
+    <span class="mi">Instant Impact</span><span class="ms">✦</span>
+    <span class="mi">Long Lasting Fragrance</span><span class="ms">✦</span>
+    <span class="mi">Available on Meesho</span><span class="ms">✦</span>
+  </div>
+</div>
+
+<section class="scents" id="scents">
+  <div class="s-eye reveal">
+    <span class="eyebrow">Our Variants</span>
+    <h2 class="sh">Three scents. <em>Infinite vibes.</em></h2>
+  </div>
+  <div class="sg reveal">
+    <div class="sc">
+      <div class="ct em">
+        <div class="cbv"><span class="cbn">FLÓRAE</span></div>
+        <div class="cc"></div>
+      </div>
+      <div class="cb">
+        <p class="cn" style="color:var(--green)">Emerald</p>
+        <p class="cd">Fresh, clean and green. Like a breeze through a forest at dawn — perfect for living rooms and workspaces where you need clarity and calm.</p>
+        <p class="cp">Available on Meesho</p>
+        <a href="https://www.meesho.com/RIOFINDS98298?_ms=3.0.1" target="_blank" class="cbtn em">Buy Now →</a>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="ct sa">
+        <div class="cbv"><span class="cbn">FLÓRAE</span></div>
+        <div class="cc"></div>
+      </div>
+      <div class="cb">
+        <p class="cn" style="color:var(--blue-mid)">Sapphire</p>
+        <p class="cd">Cool, aquatic and refreshing. Like the first rains on warm earth — ideal for bedrooms where you want to feel light and completely free.</p>
+        <p class="cp">Available on Meesho</p>
+        <a href="https://www.meesho.com/RIOFINDS98298?_ms=3.0.1" target="_blank" class="cbtn sa">Buy Now →</a>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="ct ga">
+        <div class="cbv"><span class="cbn">FLÓRAE</span></div>
+        <div class="cc"></div>
+      </div>
+      <div class="cb">
+        <p class="cn" style="color:var(--pink-mid)">Garnet <span style="font-size:0.65rem;background:var(--pink-mid);color:#fff;padding:0.2rem 0.5rem;border-radius:100px;font-family:'DM Sans',sans-serif;vertical-align:middle">New</span></p>
+        <p class="cd">Warm, floral and deeply inviting. Like roses and candlelight — makes every room feel like a special occasion. Try it first!</p>
+        <p class="cp">Available on Meesho</p>
+        <a href="https://www.meesho.com/RIOFINDS98298?_ms=3.0.1" target="_blank" class="cbtn ga">Buy Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wg">
+    <div class="reveal wl">
+      <span class="eyebrow">Why Choose Flórae</span>
+      <h2 class="sh">Vibes Fresh <em>Kar.</em></h2>
+      <p class="wlead">Flórae isn't just a room freshener — it's a mood. A conversation starter. The reason guests ask "yaar ye kya smell hai?" the moment they walk in.</p>
+    </div>
+    <div class="wf reveal">
+      <div class="feat">
+        <div class="fi">⚗️</div>
+        <p class="ft">Liquid Formula</p>
+        <p class="fd">Advanced liquid tech gives instant, full-room impact with just 2-3 sprays.</p>
+      </div>
+      <div class="feat">
+        <div class="fi">⏳</div>
+        <p class="ft">Long Lasting</p>
+        <p class="fd">Engineered to linger — hours of beautiful fragrance, not just minutes.</p>
+      </div>
+      <div class="feat">
+        <div class="fi">🏠</div>
+        <p class="ft">Made for India</p>
+        <p class="fd">Designed for Indian homes, Indian weather, Indian emotions. Real scents for real life.</p>
+      </div>
+      <div class="feat">
+        <div class="fi">🎁</div>
+        <p class="ft">Perfect Gift</p>
+        <p class="fd">Beautifully packaged — ideal for Eid, Diwali, birthdays, or just because.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="s-eye reveal">
+    <span class="eyebrow" style="color:var(--gold)">How It Works</span>
+    <h2 class="sh">From bottle to <em>bliss.</em></h2>
+  </div>
+  <div class="how-steps reveal">
+    <div class="hs">
+      <div class="sn">1</div>
+      <p class="stit">Pick Your Scent</p>
+      <p class="sdesc">Choose Emerald, Sapphire or Garnet based on your vibe and space.</p>
+    </div>
+    <div class="hs">
+      <div class="sn">2</div>
+      <p class="stit">Order on Meesho</p>
+      <p class="sdesc">Easy checkout with fast pan-India delivery through Meesho.</p>
+    </div>
+    <div class="hs">
+      <div class="sn">3</div>
+      <p class="stit">Spray & Enjoy</p>
+      <p class="sdesc">2-3 sprays fill the room instantly. Long lasting freshness all day.</p>
+    </div>
+    <div class="hs">
+      <div class="sn">4</div>
+      <p class="stit">Tag Us!</p>
+      <p class="sdesc">Share your vibe and tag <strong>@floraehomes</strong> on Instagram!</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="s-eye reveal">
+    <span class="eyebrow">Customer Love</span>
+    <h2 class="sh">Real people. <em>Real vibes.</em></h2>
+  </div>
+  <div class="rg reveal">
+    <div class="rc">
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="rtxt">"Ordered Emerald and my whole living room smells amazing. My saas noticed immediately and wanted to order for her house too!"</p>
+      <div class="reviewer"><div class="av g">P</div><div><p class="rn">Priya S.</p><p class="rl">Delhi</p></div></div>
+    </div>
+    <div class="rc">
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="rtxt">"Got Sapphire and it lasts SO long. Bedroom smells fresh in the morning! Worth every rupee. Already on my second bottle."</p>
+      <div class="reviewer"><div class="av b">R</div><div><p class="rn">Rahul M.</p><p class="rl">Mumbai</p></div></div>
+    </div>
+    <div class="rc">
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="rtxt">"Gifted Garnet to a friend and she absolutely loved it. Packaging is so elegant and the scent is gorgeous. Will be ordering more!"</p>
+      <div class="reviewer"><div class="av p">A</div><div><p class="rn">Ananya K.</p><p class="rl">Bangalore</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="buy" id="buy">
+  <span class="eyebrow" style="display:block;margin-bottom:1rem;position:relative">Get Yours Today</span>
+  <h2 class="buy-h">Bachha Hai Tu Mera...<br>Room Nahi. <em>Vibes Fresh Kar.</em></h2>
+  <p class="buy-s">Join Indian homes that have upgraded their aroma game with Flórae. Order now on Meesho — easy, fast, pan-India delivery.</p>
+  <div class="buy-btns">
+    <a href="https://www.meesho.com/RIOFINDS98298?_ms=3.0.1" target="_blank" class="btn-m">Shop on Meesho →</a>
+    <a href="https://www.instagram.com/floraehomes/" target="_blank" class="btn-i">Follow @floraehomes</a>
+  </div>
+</section>
+
+<section class="insta">
+  <a href="https://www.instagram.com/floraehomes/" target="_blank" class="ig-h">@floraehomes</a>
+  <span class="ig-s">Follow for new launches, vibes, and daily aroma inspiration</span>
+  <div class="ig-grid">
+    <div class="ig-cell">
+      <div class="ig-in" style="background:linear-gradient(135deg,#2D6A4F,#1B4332)"><span class="ig-t">Emerald<br>Fresh Vibes</span></div>
+      <div class="ig-ov"><span class="ig-plus">+</span></div>
+    </div>
+    <div class="ig-cell">
+      <div class="ig-in" style="background:linear-gradient(135deg,#2563A8,#1A3A5C)"><span class="ig-t">Sapphire<br>Cool & Clean</span></div>
+      <div class="ig-ov"><span class="ig-plus">+</span></div>
+    </div>
+    <div class="ig-cell">
+      <div class="ig-in" style="background:linear-gradient(135deg,#C2185B,#8B1A4A)"><span class="ig-t">Garnet<br>New Launch</span></div>
+      <div class="ig-ov"><span class="ig-plus">+</span></div>
+    </div>
+    <div class="ig-cell">
+      <div class="ig-in" style="background:linear-gradient(135deg,#8B6914,#C9A84C)"><span class="ig-t">Mehfil, Mithaas<br>Aur Mehak</span></div>
+      <div class="ig-ov"><span class="ig-plus">+</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fg">
+    <div>
+      <p class="fl">Fl<span>ó</span>rae</p>
+      <p class="ft2">Where Chemistry Meets Aroma.<br>Scents that spark conversation and invite closeness.</p>
+      <div class="fsoc">
+        <a href="https://www.instagram.com/floraehomes/" target="_blank" class="soc">IG</a>
+        <a href="https://www.facebook.com/share/1DzPULnydW" target="_blank" class="soc">FB</a>
+        <a href="https://www.meesho.com/RIOFINDS98298?_ms=3.0.1" target="_blank" class="soc">M</a>
+      </div>
+    </div>
+    <div>
+      <p class="fct">Products</p>
+      <ul class="fcl">
+        <li><a href="https://www.meesho.com/RIOFINDS98298?_ms=3.0.1" target="_blank">Emerald</a></li>
+        <li><a href="https://www.meesho.com/RIOFINDS98298?_ms=3.0.1" target="_blank">Sapphire</a></li>
+        <li><a href="https://www.meesho.com/RIOFINDS98298?_ms=3.0.1" target="_blank">Garnet</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="fct">Shop</p>
+      <ul class="fcl">
+        <li><a href="https://www.meesho.com/RIOFINDS98298?_ms=3.0.1" target="_blank">Meesho Store</a></li>
+        <li><a href="https://www.instagram.com/floraehomes/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.facebook.com/share/1DzPULnydW" target="_blank">Facebook</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="fct">Connect</p>
+      <ul class="fcl">
+        <li><a href="https://www.instagram.com/floraehomes/" target="_blank">DM on Instagram</a></li>
+        <li><a href="https://www.facebook.com/share/1DzPULnydW" target="_blank">Message on Facebook</a></li>
+        <li><a href="#">Bulk Orders</a></li>
+        <li><a href="#">Gifting Enquiry</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fb">
+    <p>© 2025 Flórae Homes. Made with love in India.</p>
+    <p>"Vibes Fresh Kar."</p>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.querySelectorAll(':scope > *').forEach((c,i)=>{c.style.transitionDelay=`${i*0.1}s`});
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.1,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
